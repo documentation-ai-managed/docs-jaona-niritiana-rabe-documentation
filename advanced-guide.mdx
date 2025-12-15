@@ -1,0 +1,189 @@
+---
+title: Advanced Prompt Engineering Techniques
+description: Dive deeper into sophisticated strategies for optimizing prompts in complex AI scenarios.
+---
+
+## Overview
+
+You advance your prompt engineering skills by mastering techniques that handle complexity, ambiguity, and scale. These methods ensure reliable AI outputs in production environments. Focus on iterative refinement, edge case management, scaling strategies, and seamless tool integrations.
+
+<Callout kind="tip">
+  Test prompts with diverse inputs early. Track metrics like accuracy and response time to quantify improvements.
+</Callout>
+
+## Iterative Prompt Refinement
+
+Refine prompts systematically to boost performance. Start with a baseline, analyze failures, and iterate.
+
+<Steps>
+  <Step title="Establish Baseline" icon="target">
+    Craft an initial prompt and evaluate on a validation dataset.
+  </Step>
+  <Step title="Analyze Outputs" icon="search">
+    Identify patterns in errors, such as hallucinations or inconsistencies.
+  </Step>
+  <Step title="Apply Adjustments" icon="edit-3">
+    Add specificity, examples, or constraints based on insights.
+  </Step>
+  <Step title="Validate Iteratively" icon="check-circle">
+    Re-test and measure uplift until convergence.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Baseline Prompt] --> B[Evaluate Outputs]
+    B --> C{Errors Found?}
+    C -->|Yes| D[Refine Prompt]
+    D --> B
+    C -->|No| E[Deploy]
+```
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Baseline prompt
+const baseline = "Summarize this article.";
+
+const refined = `Summarize the article in 3 bullet points.
+Focus on key facts, avoiding opinions.
+Article: ${articleText}`;
+```
+```python
+# Baseline prompt
+baseline = "Summarize this article."
+
+refined = f"""Summarize the article in 3 bullet points.
+Focus on key facts, avoiding opinions.
+Article: {article_text}"""
+```
+</CodeGroup>
+
+## Handling Ambiguity and Edge Cases
+
+Ambiguous inputs lead to unpredictable results. Use structured techniques to clarify intent.
+
+<Tabs>
+  <Tab title="Few-Shot Examples" icon="list">
+    Provide 2-3 diverse examples to guide the model.
+
+    <CodeGroup tabs="JSON,YAML">
+```json
+{
+  "examples": [
+    {"input": "Weather today?", "output": "Provide current forecast."},
+    {"input": "Stock price AAPL", "output": "Latest price and change."}
+  ]
+}
+```
+```yaml
+examples:
+  - input: "Weather today?"
+    output: "Provide current forecast."
+  - input: "Stock price AAPL"
+    output: "Latest price and change."
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Chain of Thought" icon="brain">
+    Instruct step-by-step reasoning for complex queries.
+
+    ```javascript
+    const cotPrompt = `Solve step by step:
+    1. Identify query type.
+    2. Gather relevant data.
+    3. Reason and conclude.
+    Query: ${userQuery}`;
+    ```
+  </Tab>
+</Tabs>
+
+<Callout kind="alert">
+  Always include a fallback: "If unclear, ask for clarification."
+</Callout>
+
+## Scaling Prompts for Production
+
+Scale prompts across high-volume use cases without performance degradation.
+
+<Columns cols={3}>
+  <Card title="Dynamic Templating" icon="layers" href="#">
+    Use variables and conditionals for reusable prompts.
+  </Card>
+  <Card title="Caching Strategies" icon="database" href="#">
+    Cache common responses to reduce latency and costs.
+  </Card>
+  <Card title="A/B Testing" icon="activity" href="#">
+    Compare prompt variants with live traffic.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Caching Example" default-open="false">
+  Implement Redis for prompt-response caching.
+
+  ```javascript highlight="2-5,8-10"
+  const redis = require('redis');
+  const client = redis.createClient();
+
+  async function getCachedResponse(prompt) {
+    const cached = await client.get(prompt);
+    if (cached) return JSON.parse(cached);
+    
+    const response = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [{role: "user", content: prompt}]
+    });
+    
+    await client.setEx(prompt, 3600, JSON.stringify(response));
+    return response;
+  }
+  ```
+</Expandable>
+
+## Integration with Tools and APIs
+
+Integrate prompts into workflows using APIs for enhanced capabilities.
+
+<Request tabs="JavaScript,cURL" show-lines="true">
+```javascript
+const response = await fetch('https://api.openai.com/v1/chat/completions', {
+  method: 'POST',
+  headers: {
+    'Authorization': `Bearer ${YOUR_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    model: 'gpt-4o-mini',
+    messages: [{role: 'user', content: 'Analyze sales data: ' + data}]
+  })
+});
+```
+```bash
+curl https://api.openai.com/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-4o-mini",
+    "messages": [{"role": "user", "content": "Analyze sales data: DATA"}]
+  }'
+```
+</Request>
+
+<Response tabs="200">
+```json
+{
+  "choices": [{
+    "message": {
+      "content": "Sales trend: +15% QoQ. Top product: Widget X."
+    }
+  }]
+}
+```
+</Response>
+
+<ParamField path="messages" param-type="array" required="true">
+  Array of message objects defining the conversation.
+</ParamField>
+
+<ResponseField name="choices" field-type="array" required="true">
+  Generated completions from the model.
+</ResponseField>

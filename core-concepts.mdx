@@ -1,0 +1,111 @@
+---
+title: Core Concepts in Prompt Engineering
+description: Explore the fundamental principles and theories behind effective prompt design for AI systems.
+---
+
+## Overview
+
+You design effective prompts to guide AI models toward precise, relevant outputs. Prompt engineering applies structured techniques to maximize model performance without retraining. Master these core concepts to craft prompts that deliver consistent results across tasks like text generation, code creation, and analysis.
+
+<Callout kind="tip">
+  Start simple: Test prompts iteratively, refining based on outputs to uncover model behaviors.
+</Callout>
+
+<Columns cols={2}>
+  <Card title="Prompt Structure" icon="layout" href="#prompt-structure">
+    Break prompts into clear components for reliability.
+  </Card>
+  <Card title="Context & Specificity" icon="target" href="#context">
+    Provide precise details to reduce ambiguity.
+  </Card>
+  <Card title="Role-Playing" icon="user" href="#role-playing">
+    Assign roles to shape AI persona and responses.
+  </Card>
+  <Card title="Chain of Thought" icon="brain" href="#chain-of-thought">
+    Encourage step-by-step reasoning for complex problems.
+  </Card>
+</Columns>
+
+## Prompt Structure and Components
+
+You structure prompts with these essential parts: instruction, context, input data, and output format. This framework ensures clarity and control.
+
+<Steps>
+  <Step title="Define Instruction" icon="target">
+    State the task explicitly, e.g., "Summarize the following article."
+  </Step>
+  <Step title="Add Context" icon="info">
+    Include background: "Focus on key business impacts for executives."
+  </Step>
+  <Step title="Provide Input" icon="upload">
+    Supply data: Paste the article text here.
+  </Step>
+  <Step title="Specify Output" icon="download">
+    Request format: "Output as bullet points under 200 words."
+  </Step>
+</Steps>
+
+## Context and Specificity
+
+You enhance prompts by adding relevant context and details. Vague inputs yield vague outputs; specificity narrows focus.
+
+<CodeGroup tabs="Vague,Specific">
+  ```text
+  Write a story about a cat.
+  ```
+  ```text
+  Write a 300-word children's story about a curious orange tabby cat named Whiskers who explores a magical garden, including vivid descriptions and a happy ending.
+  ```
+</CodeGroup>
+
+<Callout kind="info">
+  Use delimiters like triple quotes (`"""`) or XML tags to separate input from instructions, preventing confusion.
+</Callout>
+
+## Role-Playing and Few-Shot Learning
+
+You leverage role-playing by assigning personas, like "You are an expert Python developer." Few-shot learning provides 1-5 examples to demonstrate desired patterns.
+
+<Tabs>
+  <Tab title="Role-Playing" icon="user">
+    ```text
+    You are a seasoned technical writer. Explain quantum computing to a 10-year-old using simple analogies.
+
+    Response: Imagine quantum computers like magic boxes...
+    ```
+  </Tab>
+  <Tab title="Few-Shot" icon="list">
+    ```text
+    Classify sentiment: Positive, Negative, Neutral.
+
+    "Great product!" -> Positive
+    "It's okay." -> Neutral
+    "Terrible service." -> Negative
+
+    "Amazing experience!" -> 
+    ```
+  </Tab>
+</Tabs>
+
+## Chain of Thought Prompting
+
+You prompt models to "think step by step" for better reasoning on math, logic, or multi-step tasks. This mimics human deliberation.
+
+```mermaid
+graph LR
+    A[Input Problem] --> B[Think Step 1]
+    B --> C[Think Step 2]
+    C --> D[Verify Steps]
+    D --> E[Final Answer]
+```
+
+<Expandable title="Advanced Chain of Thought Variants" default-open="false">
+  Combine with self-consistency: Generate multiple reasoning paths and vote on the best output.
+
+  Example:
+  ```text
+  Solve: If a train leaves at 3 PM traveling 60 mph... Think step by step, then provide 3 possible answers and select the most likely.
+  ```
+</Expandable>
+
+These concepts form the foundation. Experiment across models to refine your approach, tracking metrics like accuracy and relevance.

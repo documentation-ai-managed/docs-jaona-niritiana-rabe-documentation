@@ -1,0 +1,101 @@
+---
+title: Introduction to Prompt Engineering
+description: An overview of prompt engineering, its importance in AI interactions, and how Jaona Niritiana RABE's resources can help you master it.
+---
+
+## Overview
+
+Prompt engineering transforms how you interact with AI models. You craft precise instructions, called prompts, to guide large language models (LLMs) like GPT-4 or Llama toward desired outputs. Jaona Niritiana RABE's documentation equips you with techniques, best practices, and examples to elevate your AI interactions from basic queries to sophisticated applications.
+
+<Callout kind="info">
+  Master prompt engineering to unlock AI's full potential. Even simple tweaks yield `<50%` better results in accuracy and relevance.
+</Callout>
+
+## What is Prompt Engineering?
+
+Prompt engineering involves designing input text that elicits optimal responses from AI models. You specify context, roles, formats, and constraints to control outputs. Unlike traditional programming, you iterate on natural language to "program" AI behavior.
+
+```mermaid
+graph TD
+    A[Your Goal] --> B[Add Context]
+    B --> C[Assign Role]
+    C --> D[Specify Format]
+    D --> E[AI Response]
+    E --> F[Refine & Iterate]
+    F --> A
+```
+
+This iterative process ensures reliable, high-quality results.
+
+## Role in AI and LLMs
+
+Prompts act as the interface between you and LLMs. Models predict tokens based on patterns learned from vast data. Effective prompts align your intent with the model's capabilities, reducing hallucinations and improving coherence. In production, you chain prompts for complex tasks like reasoning or code generation.
+
+## Benefits
+
+<Tabs>
+  <Tab title="Users" icon="users">
+    Gain precise answers, automate tasks, and explore ideas faster. Prompts turn chatbots into personal assistants for writing, research, or brainstorming.
+  </Tab>
+  <Tab title="Developers" icon="code">
+    Build robust AI apps without retraining models. Techniques like few-shot learning cut costs and speed deployment.
+  </Tab>
+</Tabs>
+
+<Columns cols={2}>
+  <Card title="Improved Accuracy" icon="check-circle" href="/docs/accuracy-tips">
+    Achieve consistent results with structured prompts.
+  </Card>
+  <Card title="Cost Efficiency" icon="dollar-sign" href="/docs/efficiency">
+    Fewer tokens mean lower API bills.
+  </Card>
+</Columns>
+
+## Get Started with Prompt Engineering
+
+<Steps>
+  <Step title="Define Your Goal" icon="target">
+    Clarify what you want: summary, code, analysis?
+  </Step>
+  <Step title="Add Context" icon="book-open">
+    Provide background data or examples.
+  </Step>
+  <Step title="Test and Iterate" icon="refresh-cw">
+    Run prompts, analyze outputs, refine.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Basic,Advanced">
+  ```javascript
+  // Basic: Simple query
+  const prompt = "Explain quantum computing in simple terms.";
+  ```
+  ```javascript
+  // Advanced: Role + format
+  const prompt = `You are a physics expert. Explain quantum computing:
+  - Use analogies
+  - Limit to 200 words
+  - Bullet points only`;
+  ```
+</CodeGroup>
+
+## Jaona Niritiana RABE's Documentation
+
+Explore structured guides tailored for all levels.
+
+<ExpandableGroup>
+  <Expandable title="Common Challenges?" default-open="true">
+    Vague prompts lead to off-topic responses. Use specific examples and constraints, like `Respond in JSON format with {keys: ["summary", "action"]}`.
+  </Expandable>
+  <Expandable title="Next Steps">
+    Dive into [advanced techniques](/docs/advanced) or [prompt libraries](/docs/libraries).
+  </Expandable>
+</ExpandableGroup>
+
+<Card title="Core Guides" icon="book" href="/docs/guides">
+  Start with fundamentals and progress to chain-of-thought prompting.
+</Card>
+
+<Card title="Examples Gallery" icon="image" href="/docs/examples">
+  Copy-paste prompts for writing, coding, and analysis.
+</Card>

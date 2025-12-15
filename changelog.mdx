@@ -1,0 +1,114 @@
+---
+title: Changelog
+description: Track updates, new features, and improvements to the Jaona Niritiana RABE prompt engineering documentation.
+---
+
+## Overview
+
+Stay informed about enhancements to the Jaona Niritiana RABE prompt engineering documentation. You receive detailed release notes here, including new features, improvements, and fixes that help you craft effective prompts for AI models like GPT-4o and Claude 3.5.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or GitHub notifications to get instant updates on new versions.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Latest" icon="zap" href="#v1-2-0">
+    v1.2.0 brings advanced guides and model updates.
+  </Card>
+  <Card title="Improvements" icon="trending-up" href="#v1-1-0">
+    v1.1.0 focuses on bug fixes and usability.
+  </Card>
+  <Card title="Launch" icon="rocket" href="#v1-0-0">
+    v1.0.0 marks the initial release.
+  </Card>
+</Columns>
+
+## Recent Updates
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added `{Advanced Prompting}` section with chain-of-thought and few-shot examples.
+- Introduced interactive prompt playground for testing techniques.
+
+## Improvements
+
+- Updated all code examples to support latest models like GPT-4o-mini and Claude 3.5 Sonnet.
+- Enhanced `{temperature}` and `{top_p}` parameter guides with real-world benchmarks.
+
+Here is an updated prompt example showcasing improved structure:
+
+<CodeGroup tabs="GPT,Claude">
+```javascript
+// GPT-4o optimized system prompt
+const systemPrompt = `You are an expert prompt engineer. Analyze user input step-by-step:
+1. Identify core task
+2. Suggest refinements
+3. Output optimized prompt`;
+```
+
+```javascript
+// Claude 3.5 Sonnet variant
+const systemPrompt = `Role: Expert prompt engineer
+Task: Refine prompts using:
+- Chain-of-thought reasoning
+- Role-playing
+- Examples
+Output format: JSON with original, refined, explanation`;
+```
+</CodeGroup>
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["bugfix", "improvement"]}>
+
+## Bug Fixes
+
+- Fixed broken links in `{Few-Shot Prompting}` examples.
+- Resolved rendering issues in prompt templates with special characters like `{<braces>}`.
+
+## Improvements
+
+- Optimized table layouts for mobile viewing.
+- Added searchable index for prompt patterns.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature"]}>
+
+## Initial Release
+
+- Core documentation for basic, zero-shot, and few-shot prompting.
+- Comprehensive guides on `{system}`, `{user}`, and `{assistant}` roles.
+- Interactive examples with syntax highlighting.
+
+This version establishes the foundation for your prompt engineering journey.
+
+</Update>
+
+## Upgrade Guide
+
+Follow these steps to apply the latest changes in your workflow:
+
+<Steps>
+  <Step title="Review Changes" icon="book-open">
+    Scan the `{New Features}` and `{Bug Fixes}` sections above.
+  </Step>
+  <Step title="Update Examples" icon="edit-3">
+    Replace old prompts with new ones, like the GPT/Claude variants shown.
+  </Step>
+  <Step title="Test Prompts" icon="play">
+    Use the playground to validate against models such as `gpt-4o-mini`.
+  </Step>
+</Steps>
+
+<ExpandableGroup>
+  <Expandable title="How to Contribute" default-open="false">
+    Fork the repository, add your changes, and submit a pull request with an `{Update}` entry.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">
+  Check GitHub releases for full diffs and migration scripts.
+</Callout>

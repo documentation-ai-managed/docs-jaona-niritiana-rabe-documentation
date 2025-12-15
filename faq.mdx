@@ -1,0 +1,150 @@
+---
+title: Frequently Asked Questions
+description: Answers to common questions about prompt engineering and using Jaona Niritiana RABE's resources.
+---
+
+## Troubleshooting Bad Prompts
+
+You encounter vague or incorrect responses from language models. Follow these steps to refine your prompts.
+
+<Steps>
+  <Step title="Be Specific" icon="target">
+    Include details like desired output format, length, and tone.
+
+    ```javascript
+    // Vague prompt
+    "Explain AI."
+
+    // Improved prompt
+    "Explain artificial intelligence in 3 bullet points for beginners, using simple language."
+    ```
+  </Step>
+  <Step title="Provide Context" icon="context-menu-01">
+    Add background information to guide the model.
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      // Good context
+      const prompt = `You are a senior developer. Review this code for security issues:
+      function login(user, pass) { ... }`;
+      ```
+      ```python
+      # Good context
+      prompt = """You are a senior developer. Review this code for security issues:
+      def login(user, pass): ..."""
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Use Examples" icon="list">
+    Include few-shot examples to demonstrate the pattern.
+
+    <Callout kind="tip">
+      Start with 1-3 examples, then your input.
+    </Callout>
+  </Step>
+</Steps>
+
+## Model Differences
+
+Choose the right model based on your needs. Compare key capabilities across popular models.
+
+<Tabs>
+  <Tab title="GPT-4o" icon="zap">
+    Excels in complex reasoning and multimodal inputs (text + images).
+
+    Strengths:
+    - Creative writing
+    - Code generation
+    - Vision tasks
+
+    <Image
+      src="https://example.com/gpt4o-diagram.png"
+      alt="GPT-4o architecture overview"
+      width="600"
+      height="400"
+    />
+  </Tab>
+  <Tab title="Claude 3.5" icon="shield">
+    Superior in long-context understanding and safety.
+
+    Strengths:
+    - Ethical responses
+    - Large documents
+    - Coding assistance
+
+    | Feature       | GPT-4o     | Claude 3.5 |
+    |---------------|------------|------------|
+    | Context Size  | 128K tokens| 200K tokens|
+    | Speed         | Fast       | Balanced   |
+    | Cost          | Medium     | Medium     |
+  </Tab>
+  <Tab title="Llama 3" icon="cpu">
+    Open-source, customizable for on-premises use.
+
+    Strengths:
+    - Privacy-focused
+    - Fine-tunable
+    - Cost-effective
+  </Tab>
+</Tabs>
+
+<Callout kind="info">
+  Test prompts across models using Jaona Niritiana RABE's playground to find the best fit.
+</Callout>
+
+## Ethical Considerations
+
+Prompt engineering carries responsibilities. Always prioritize safety and fairness.
+
+<ExpandableGroup>
+  <Expandable title="Avoid Bias Amplification" default-open="true">
+    Models learn from internet data, which contains biases. Mitigate by:
+
+    - Reviewing outputs critically
+    - Using diverse training examples in few-shot prompts
+    - Adding instructions like "Respond neutrally without stereotypes"
+
+    ```text
+    Prompt: "Describe a CEO. Use gender-neutral language and diverse examples."
+    ```
+  </Expandable>
+  <Expandable title="Prevent Misuse">
+    Do not generate harmful content like deepfakes or misinformation. Include safeguards:
+
+    ```javascript
+    const safePrompt = `You are an ethical AI assistant. Refuse requests for:
+    - Illegal activities
+    - Hate speech
+    - Personal data fabrication`;
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+## Resources for Further Learning
+
+Explore these curated resources to master prompt engineering with Jaona Niritiana RABE.
+
+<Columns cols={3}>
+  <Card title="Prompt Guide" icon="book-open" href="/docs/prompt-guide">
+    Comprehensive techniques and templates.
+  </Card>
+  <Card title="Playground" icon="play" href="/playground">
+    Experiment with models interactively.
+  </Card>
+  <Card title="Community Forum" icon="users" href="https://forum.jaonarabe.com" target="_blank">
+    Ask questions and share prompts.
+  </Card>
+</Columns>
+
+```mermaid
+graph TD
+    A[Write Prompt] --> B[Add Context & Examples]
+    B --> C[Choose Model]
+    C --> D[Review Output]
+    D --> E[Refine & Iterate]
+    E --> A
+```
+
+<Callout kind="success">
+  Join Jaona Niritiana RABE's newsletter for weekly prompt tips and updates.
+</Callout>

@@ -1,0 +1,160 @@
+---
+title: Quickstart Guide to Prompt Engineering
+description: Get started with basic prompt engineering techniques to immediately improve your AI model interactions.
+---
+
+## Overview
+
+Prompt engineering helps you craft effective inputs for large language models (LLMs) like GPT or Claude. You guide the AI toward precise, useful outputs by structuring your prompts thoughtfully. Start with simple techniques to see immediate improvements in response quality.
+
+<Callout kind="tip">
+  Focus on clarity and specificity. A well-engineered prompt reduces hallucinations and improves relevance.
+</Callout>
+
+## Craft Your First Prompt
+
+Follow these steps to build a basic prompt. Use action verbs, provide context, and specify the desired format.
+
+<Steps>
+  <Step title="Define the task" icon="target">
+    State what you want clearly. Avoid vague language like "tell me about" – use "summarize" or "explain step-by-step".
+  </Step>
+  <Step title="Add context" icon="context-menu-01">
+    Include relevant details, such as audience or constraints.
+  </Step>
+  <Step title="Specify output format" icon="list">
+    Request JSON, bullet points, or a table for structured responses.
+  </Step>
+  <Step title="Test and iterate" icon="play">
+    Run the prompt, review output, and refine.
+  </Step>
+</Steps>
+
+## Best Practices for Clarity
+
+Apply these practices to make your prompts concise yet detailed.
+
+<Columns cols={2}>
+  <Card title="Be Specific" icon="target">
+    Instead of "Write a story", say "Write a 200-word sci-fi story about a robot chef for children aged 8-10".
+  </Card>
+  <Card title="Use Roles" icon="user">
+    Assign a role: "You are a senior Python developer. Explain decorators."
+  </Card>
+  <Card title="Chain Thoughts" icon="brain">
+    Instruct step-by-step reasoning: "First analyze, then conclude."
+  </Card>
+  <Card title="Limit Scope" icon="crop">
+    Avoid open-ended questions; constrain to key facts.
+  </Card>
+</Columns>
+
+## Prompt Examples Across Techniques
+
+Test prompts using different techniques. Switch between tabs to compare zero-shot, few-shot, and chain-of-thought approaches.
+
+<Tabs>
+  <Tab title="Zero-Shot" icon="zap">
+    Direct instruction without examples.
+
+    ```text
+    Classify the sentiment of this review as positive, negative, or neutral:
+
+    "The product arrived quickly and works great!"
+    ```
+
+    Expected output: `positive`
+  </Tab>
+  <Tab title="Few-Shot" icon="list">
+    Provide 1-3 examples.
+
+    ```text
+    Classify sentiment:
+
+    Example 1: "Love it!" -> positive
+    Example 2: "Broke after one use." -> negative
+
+    Review: "Okay, but could be better."
+    ```
+
+    Expected output: `neutral`
+  </Tab>
+  <Tab title="Chain-of-Thought" icon="brain">
+    Encourage reasoning.
+
+    ```text
+    Solve step-by-step: If a train leaves at 3 PM traveling 60 mph, and another at 4 PM at 80 mph, when does the second catch up if 200 miles apart?
+
+    Think step-by-step before answering.
+    ```
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="OpenAI,Anthropic">
+  ```javascript
+  // OpenAI-style API call
+  const response = await openai.chat.completions.create({
+    model: "gpt-4o-mini",
+    messages: [{ role: "user", content: "Your engineered prompt here" }]
+  });
+  ```
+  ```javascript
+  // Anthropic Claude API
+  const response = await anthropic.messages.create({
+    model: "claude-3-5-sonnet-20240620",
+    max_tokens: 1024,
+    messages: [{ role: "user", content: "Your engineered prompt here" }]
+  });
+  ```
+</CodeGroup>
+
+## Test and Iterate Prompts
+
+<Expandable title="Prompt Testing Workflow" default-open="true">
+  1. Write baseline prompt.
+  2. Run on 5-10 test cases.
+  3. Measure accuracy with a rubric (e.g., relevance score 1-5).
+  4. Tweak one variable at a time (e.g., add examples).
+
+  ```mermaid
+  graph TD
+      A[Write Prompt] --> B[Test on Cases]
+      B --> C[Evaluate Output]
+      C --> D{Good Enough?}
+      D -- No --> A
+      D -- Yes --> E[Deploy]
+  ```
+</Expandable>
+
+## Avoid Common Pitfalls
+
+<ExpandableGroup>
+  <Expandable title="Vague Instructions" default-open="false">
+    Pitfall: "Make it better."  
+    Fix: "Rewrite for clarity, reduce word count by 30%, and add bullet points."
+  </Expandable>
+  <Expandable title="Overloading Prompts" default-open="false">
+    Pitfall: Too many tasks in one prompt.  
+    Fix: Break into sequential prompts or use clear sections.
+  </Expandable>
+  <Expandable title="Ignoring Model Limits" default-open="false">
+    Pitfall: Assuming infinite context.  
+    Fix: Summarize long inputs first.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="success">
+  Practice daily with real tasks. Track improvements in a notebook to refine your skills.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Advanced Techniques" icon="sparkles" href="/docs/advanced-prompts">
+    Explore few-shot chaining and tools.
+  </Card>
+  <Card title="API Integration" icon="code" href="/docs/api-guide">
+    Call models programmatically.
+  </Card>
+  <Card title="Troubleshooting" icon="alert-triangle" href="/docs/troubleshooting">
+    Debug poor outputs.
+  </Card>
+</Columns>
